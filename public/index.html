@@ -9,8 +9,11 @@
    <title>GML-kart | Geonorge</title>
 
    <script>
-      var isProduction = '%REACT_APP_ENVIRONMENT%' !== 'dev' && '%REACT_APP_ENVIRONMENT%' !== 'test';
-      console.log("REACT_APP_ENVIRONMENT: " + '%REACT_APP_ENVIRONMENT%');
+      var environment = '%REACT_APP_ENVIRONMENT%';
+      // If REACT_APP_ENVIRONMENT is not set, CRA leaves the placeholder unreplaced – treat that as local/dev
+      var isUnset = environment.charAt(0) === '%';
+      var isProduction = !isUnset && environment !== 'dev' && environment !== 'test';
+      console.log("REACT_APP_ENVIRONMENT: " + (isUnset ? '(not set)' : environment));
       
       if (isProduction) {
 
