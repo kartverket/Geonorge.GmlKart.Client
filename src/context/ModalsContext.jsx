@@ -17,7 +17,7 @@ export const ModalsProvider = ({ children, initialModals = {} }) => {
    const [modal, setModal] = useState([]);
 
    const addModal = (key, modalComponent) => {
-      setModals((state) => ({ ...state, key }));
+      setModals((state) => ({ ...state, [key]: modalComponent }));
    };
 
    const openModal = (key, props = {}) => {

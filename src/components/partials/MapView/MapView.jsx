@@ -63,7 +63,7 @@ function MapView({ mapDocument }) {
 
    const { onWindowResize } = useMemo(
       () => {
-         const onWindowResize = debounce(_ => {
+         const onWindowResize = debounce(() => {
             map.updateSize();
          }, 500);
 
