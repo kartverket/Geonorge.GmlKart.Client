@@ -6,8 +6,8 @@ const srcPath = dir => fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
 
 export default defineConfig({
    plugins: [react()],
-   // Behold REACT_APP_-prefikset fra create-react-app, slik at eksisterende .env-filer og byggepipelines fungerer uendret
-   envPrefix: ['VITE_', 'REACT_APP_'],
+   // Bare miljøvariabler med disse prefiksene eksponeres til klientkoden via import.meta.env
+   envPrefix: ['VITE_', 'VITE_PUBLIC_'],
    resolve: {
       // Absolutte importer tilsvarende "baseUrl": "src" i jsconfig.json
       alias: {

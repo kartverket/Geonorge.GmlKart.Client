@@ -4,8 +4,8 @@ import { useModals } from 'context/ModalsContext';
 import { getFileSize, isValidFileType } from 'utils/map/helpers';
 import './Upload.scss';
 
-const API_URL = import.meta.env.REACT_APP_API_URL;
-const MAX_FILE_SIZE = import.meta.env.REACT_APP_MAX_FILE_SIZE;
+const API_URL = import.meta.env.VITE_PUBLIC_API_URL;
+const MAX_FILE_SIZE = import.meta.env.VITE_PUBLIC_MAX_FILE_SIZE;
 
 function Upload({ onResponse }) {
    const sendAsync = useApi();

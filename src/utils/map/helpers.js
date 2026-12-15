@@ -4,9 +4,9 @@ import { getArea, getLength } from 'ol/sphere';
 import WKT from 'ol/format/WKT';
 import Url from 'url-parse';
 
-const MAX_ZOOM = import.meta.env.REACT_APP_MAX_ZOOM;
-const PROXY_HOSTS = import.meta.env.REACT_APP_PROXY_HOSTS.split(',');
-const PROXY_URL = import.meta.env.REACT_APP_PROXY_URL;
+const MAX_ZOOM = import.meta.env.VITE_PUBLIC_MAX_ZOOM;
+const PROXY_HOSTS = import.meta.env.VITE_PUBLIC_PROXY_HOSTS.split(',');
+const PROXY_URL = import.meta.env.VITE_PUBLIC_PROXY_URL;
 const GML_REGEX = /<\?xml.*?<\w+:FeatureCollection.*?xmlns:\w+="http:\/\/www\.opengis\.net\/gml\/3\.2"/s;
 
 export function getLayer(map, id) {
