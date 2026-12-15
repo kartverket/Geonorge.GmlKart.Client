@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { useModals } from 'context/ModalsContext';
+import { useModals } from '@/context/ModalsContext';
 import { useDispatch } from 'react-redux';
-import { toggleLoading } from 'store/slices/apiSlice';
+import { toggleLoading } from '@/store/slices/apiSlice';
 
 export default function useApi() {
    const { openModal } = useModals();

@@ -1,15 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FeatureContextMenu, FeatureInfo, GenericLegend, MapInfo, ValidationErrors } from 'components/partials';
+import { FeatureContextMenu, FeatureInfo, GenericLegend, MapInfo, ValidationErrors } from '@/components/partials';
 import { ZoomToExtent } from 'ol/control';
 import { click } from 'ol/events/condition';
 import { Select } from 'ol/interaction';
 import { useDispatch, useSelector } from 'react-redux';
-import { toggleFeatureInfo } from 'store/slices/mapSlice';
-import { addGenericLegendToFeatures, addGeometryInfo, highlightSelectedFeatures, toggleFeatures } from 'utils/map/features';
-import { debounce, getLayer } from 'utils/map/helpers';
-import { createGenericLegend } from 'utils/map/legend';
-import { createMap } from 'utils/map/map';
-import { addGenericStyling, updateFeatureZIndex } from 'utils/map/styling';
+import { toggleFeatureInfo } from '@/store/slices/mapSlice';
+import { addGenericLegendToFeatures, addGeometryInfo, highlightSelectedFeatures, toggleFeatures } from '@/utils/map/features';
+import { debounce, getLayer } from '@/utils/map/helpers';
+import { createGenericLegend } from '@/utils/map/legend';
+import { createMap } from '@/utils/map/map';
+import { addGenericStyling, updateFeatureZIndex } from '@/utils/map/styling';
 import './MapView.scss';
 
 function MapView({ mapDocument }) {

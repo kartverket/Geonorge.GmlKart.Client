@@ -1,5 +1,5 @@
-import { Spinner } from 'components/custom-elements';
-import { MapView, SplashScreen, TopBar } from 'components/partials';
+import { Spinner } from '@/components/custom-elements';
+import { MapView, SplashScreen, TopBar } from '@/components/partials';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import './App.scss';

@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
-import { Spinner } from "components/custom-elements";
-import Logo from 'assets/gfx/logo-geonorge.svg';
+import { Spinner } from "@/components/custom-elements";
+import Logo from '@/assets/gfx/logo-geonorge.svg';
 import './SplashScreen.scss';
 
 function SplashScreen({ mapDocument, loading }) {

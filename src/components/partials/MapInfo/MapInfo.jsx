@@ -1,10 +1,10 @@
-import { baseMap } from 'config/baseMap.config';
+import { baseMap } from '@/config/baseMap.config';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getScaleForResolution } from 'utils/map/scale';
-import { ScaleBar } from 'components/partials';
-import NorthArrow from 'assets/gfx/symbol-north-arrow.svg';
+import { getScaleForResolution } from '@/utils/map/scale';
+import { ScaleBar } from '@/components/partials';
+import NorthArrow from '@/assets/gfx/symbol-north-arrow.svg';
 import './MapInfo.scss';
-import { getLayer } from 'utils/map/helpers';
+import { getLayer } from '@/utils/map/helpers';
 
 function MapInfo({ mapDocument, map }) {
    const prevResolution = useRef(0);

@@ -1,4 +1,4 @@
-import { baseMap } from 'config/baseMap.config';
+import { baseMap } from '@/config/baseMap.config';
 import { View } from 'ol';
 import { defaults as defaultControls, FullScreen } from 'ol/control';
 import GeoJSON from 'ol/format/GeoJSON';
@@ -12,7 +12,7 @@ import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import VectorSource from 'ol/source/Vector';
 import { addValidationResultToFeatures } from './features';
 import axios from 'axios';
-import { baseMapEpsgCodes } from 'config/epsg.config';
+import { baseMapEpsgCodes } from '@/config/epsg.config';
 
 let wmtsOptions = null;
 

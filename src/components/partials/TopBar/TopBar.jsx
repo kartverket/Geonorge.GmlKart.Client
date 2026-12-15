@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { toggleSidebar } from 'store/slices/mapSlice';
+import { toggleSidebar } from '@/store/slices/mapSlice';
 import Upload from './Upload/Upload';
 import './TopBar.scss';
-import { getFileSize } from 'utils/map/helpers';
+import { getFileSize } from '@/utils/map/helpers';
 
 function TopBar({ loading, onUploadResponse }) {
    const [mapDocument, setMapDocument] = useState(null);

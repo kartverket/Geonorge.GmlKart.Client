@@ -1,5 +1,5 @@
 import { Button, Modal } from 'react-bootstrap';
-import { useModals } from 'context/ModalsContext';
+import { useModals } from '@/context/ModalsContext';
 
 function InvalidFileModal(props) {
    const { closeModal } = useModals();

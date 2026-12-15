@@ -1,7 +1,7 @@
 import React from 'react';
-import { useApi } from 'hooks';
-import { useModals } from 'context/ModalsContext';
-import { getFileSize, isValidFileType } from 'utils/map/helpers';
+import { useApi } from '@/hooks';
+import { useModals } from '@/context/ModalsContext';
+import { getFileSize, isValidFileType } from '@/utils/map/helpers';
 import './Upload.scss';
 
 const API_URL = import.meta.env.VITE_PUBLIC_API_URL;
