@@ -1,16 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FeatureContextMenu, FeatureInfo, GenericLegend, MapInfo, SldLegend, ValidationErrors } from 'components/partials';
+import { FeatureContextMenu, FeatureInfo, GenericLegend, MapInfo, ValidationErrors } from 'components/partials';
 import { ZoomToExtent } from 'ol/control';
 import { click } from 'ol/events/condition';
 import { Select } from 'ol/interaction';
 import { useDispatch, useSelector } from 'react-redux';
 import { toggleFeatureInfo } from 'store/slices/mapSlice';
-import { addGenericLegendToFeatures, addGeometryInfo, addSldLegendToFeatures, highlightSelectedFeatures, toggleFeatures } from 'utils/map/features';
+import { addGenericLegendToFeatures, addGeometryInfo, highlightSelectedFeatures, toggleFeatures } from 'utils/map/features';
 import { debounce, getLayer } from 'utils/map/helpers';
 import { createGenericLegend } from 'utils/map/legend';
 import { createMap } from 'utils/map/map';
 import { addGenericStyling, updateFeatureZIndex } from 'utils/map/styling';
-import { createSldLegend, filterLegend } from 'utils/map/sld-legend';
 import './MapView.scss';
 
 function MapView({ mapDocument }) {
@@ -19,9 +18,6 @@ function MapView({ mapDocument }) {
    const [features, setFeatures] = useState([]);
    const [selectedFeatures, setSelectedFeatures] = useState([]);
    const [genericLegend, setGenericLegend] = useState([]);
-   const [sldLegend, setSldLegend] = useState([]);
-   const [hasSld, setHasSld] = useState(false);
-   const [filteredLegend, setFilteredLegend] = useState([]);
    const [symbols, setSymbols] = useState([]);
    const legend = useSelector(state => state.map.legend);
    const sidebar = useSelector(state => state.map.sidebar);
@@ -81,20 +77,12 @@ function MapView({ mapDocument }) {
          async function create() {
             const olMap = await createMap(mapDocument);
             const vectorLayer = getLayer(olMap, 'features');
-            const features = vectorLayer.getSource().getFeatures()
+            const features = vectorLayer.getSource().getFeatures();
+            const legend = await createGenericLegend(vectorLayer);
 
-            if (mapDocument.styling) {
-               const legend = await createSldLegend(mapDocument.styling);
-               setSldLegend(legend);
-               setSymbols(legend.flatMap(leg => leg.symbols));
-            } else {
-               const legend = await createGenericLegend(vectorLayer);
-               addGenericStyling(features, legend);
-               setGenericLegend(legend);
-               setSymbols(legend);
-            }
-
-            setHasSld(mapDocument.styling !== null);
+            addGenericStyling(features, legend);
+            setGenericLegend(legend);
+            setSymbols(legend);
             setMap(olMap);
             setFeatures(features);
          }
@@ -138,16 +126,11 @@ function MapView({ mapDocument }) {
 
    useEffect(
       () => {
-         if (features.length) {
-            if (sldLegend.length) {
-               addSldLegendToFeatures(features, sldLegend);
-               setFilteredLegend(filterLegend(sldLegend, features));
-            } else if (genericLegend.length) {
-               addGenericLegendToFeatures(features, genericLegend);
-            }
+         if (features.length && genericLegend.length) {
+            addGenericLegendToFeatures(features, genericLegend);
          }
       },
-      [features, sldLegend, genericLegend]
+      [features, genericLegend]
    );
 
    useEffect(
@@ -182,11 +165,7 @@ function MapView({ mapDocument }) {
       <div className={`content ${!sidebar.visible ? 'sidebar-hidden' : ''}`}>
          <div className="left-content">
             <MapInfo mapDocument={mapDocument} map={map} />
-            {
-               hasSld ?
-                  <SldLegend legend={filteredLegend} /> :
-                  <GenericLegend legend={genericLegend} onListSorted={handleLegendSorted} />
-            }
+            <GenericLegend legend={genericLegend} onListSorted={handleLegendSorted} />
          </div>
 
          <div className="right-content">

@@ -12,7 +12,6 @@ import WMTSCapabilities from 'ol/format/WMTSCapabilities';
 import VectorSource from 'ol/source/Vector';
 import { addValidationResultToFeatures } from './features';
 import axios from 'axios';
-import { addSldStyling } from './styling';
 import { baseMapEpsgCodes } from 'config/epsg.config';
 
 let wmtsOptions = null;
@@ -28,10 +27,6 @@ async function createFeaturesLayer(mapDocument) {
    featuresLayer.set('id', 'features');
 
    addValidationResultToFeatures(mapDocument, features);
-
-   if (mapDocument.styling) {
-      await addSldStyling(features, mapDocument.styling, () => { featuresLayer.changed() });
-   }
 
    return featuresLayer;
 }

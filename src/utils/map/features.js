@@ -3,7 +3,6 @@ import { Stroke, Style, Fill, Circle } from 'ol/style';
 import { GeometryType } from './constants';
 import { getAreaFormatted, getFeaturesByName, getLayer, getLengthFormatted, groupBy } from './helpers';
 import WKT from 'ol/format/WKT';
-import { filterSelector } from 'utils/sld-reader/Filter';
 
 const HIGHLIGHT_COLOR = 'rgb(0 109 173 / 50%)';
 const ERROR_COLOR = 'rgb(255 0 0 / 50%)';
@@ -110,31 +109,6 @@ export function addGenericLegendToFeatures(features, legend) {
    }
 }
 
-export function addSldLegendToFeatures(features, legends) {
-   const groupedFeatures = groupBy(features, feature => feature.get('_name'));
-   const featureNames = Object.keys(groupedFeatures);
-
-   for (let i = 0; i < featureNames.length; i++) {
-      const featureName = featureNames[i];
-      const symbols = legends.find(legend => legend.name === featureName)?.symbols || [];
-
-      if (!symbols.length) {
-         continue;
-      }
-
-      const feats = groupedFeatures[featureName];
-
-      for (let j = 0; j < feats.length; j++) {
-         const feature = feats[j];
-         const symbol = symbols.find(sym => !sym.rule.filter || filterSelector(sym.rule.filter, feature));
-
-         if (symbol) {
-            feature.set('_symbolId', symbol.id);
-         }
-      }
-   }
-}
-
 export function addValidationResultToFeatures(mapDocument, features) {
    const rules = mapDocument?.validationResult.rules || [];
 
@@ -169,26 +143,16 @@ export function addValidationResultToFeatures(mapDocument, features) {
 }
 
 function getHighlightStyle(feature) {
-   if (feature.get('_name') === 'RpJuridiskPunkt') {
-      return [];
-   }
-
    const stroke = new Stroke({
       color: feature.get('_errorMessages')?.length ? ERROR_COLOR : HIGHLIGHT_COLOR,
       lineCap: 'butt',
       width: 3
    });
 
-   const origStyleFunction = feature.getStyleFunction();
    let highlightStyle;
 
-   return (feature, resolution) => {
-      if (feature.get('_name') === 'RpPåskrift') {
-         const styles = origStyleFunction(feature, resolution);
-
-         highlightStyle = styles[0].clone();
-         highlightStyle.getText().setStroke(stroke);
-      } else if (feature.getGeometry().getType() === GeometryType.Point) {
+   return feature => {
+      if (feature.getGeometry().getType() === GeometryType.Point) {
          const image = feature.getStyle()[0]?.getImage();
 
          if (image) {
