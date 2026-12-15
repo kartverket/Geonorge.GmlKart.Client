@@ -1,104 +1,105 @@
 .app {
-   display: flex;
-   flex-direction: column;
-   text-align: left;
-   margin: auto;
-   position: relative;
-   background-color: #f7f7f7;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    text-align: left;
+    background-color: #f7f7f7;
 
-   &.api-loading .content {
-      opacity: 0.25;
-   }
+    &.api-loading .content {
+        opacity: 0.25;
+    }
 }
 
 .content {
-   display: flex;
-   position: relative;
+    position: relative;
+    display: flex;
 
-   .left-content {
-      display: flex;
-      flex-direction: column;
-      width: 400px;
+    .left-content {
+        display: flex;
+        flex-direction: column;
+        width: 400px;
 
-      .box {
-         border-left: 0 !important;
-         border-right: 1px solid #8aaec3;
-         border-top: 0 !important;
-         position: static;
-      }
-   }
+        .box {
+            position: static;
+            border-top: 0 !important;
+            border-right: 1px solid #8aaec3;
+            border-left: 0 !important;
+        }
+    }
 
-   .right-content {
-      flex-grow: 1;
-      position: relative;
+    .right-content {
+        position: relative;
+        flex-grow: 1;
 
-      .box {
-         border: 0;
-         right: 0;
-         align-items: flex-end;
-         background: transparent;
+        .box {
+            right: 0;
+            align-items: flex-end;
+            background: transparent;
+            border: 0;
 
-         .box-header {
-            background-color: #8aaec3;
-            color: #ffffff;
-            font-weight: 500;
+            .box-header {
+                font-weight: 500;
+                color: #fff;
+                background-color: #8aaec3;
 
-            &::after {
-               background: url("./assets/gfx/icon-arrow-white.svg") no-repeat center;
-               background-size: 11px;
+                &::after {
+                    background: url('./assets/gfx/icon-arrow-white.svg')
+                        no-repeat center;
+                    background-size: 11px;
+                }
             }
-         }
 
-         .box-content {
-            border: 1px solid #8aaec3;
-            background: #ffffff;
-            border-right: 0;
-            width: 100%;
-         }
-      }
-   }
+            .box-content {
+                width: 100%;
+                background: #fff;
+                border: 1px solid #8aaec3;
+                border-right: 0;
+            }
+        }
+    }
 }
 
 .box {
-   font-size: 13px;
-   position: absolute;
-   display: flex;
-   flex-direction: column;
-   border: 1px solid #8aaec3;
-   background-color: #ffffff;
-   z-index: 999;
+    position: absolute;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    background-color: #fff;
+    border: 1px solid #8aaec3;
 
-   .box-header {
-      display: flex;
-      line-height: 16px;
-      padding: 7px 15px;
-      border-bottom: 1px solid #8aaec3;
-      background-color: #f1f1f1;
-   }
+    .box-header {
+        display: flex;
+        padding: 7px 15px;
+        line-height: 16px;
+        background-color: #f1f1f1;
+        border-bottom: 1px solid #8aaec3;
+    }
 
-   .box-content {
-      padding: 10px 15px;
+    .box-content {
+        padding: 10px 15px;
 
-      .box-row {
-         display: flex;
-         margin-bottom: 5px;
+        .box-row {
+            display: flex;
+            margin-bottom: 5px;
 
-         .label {
-            width: 35%;
-         }
+            .label {
+                width: 35%;
+            }
 
-         .value {
-            width: 65%;
-            max-height: 200px;
-            overflow-y: auto;
-         }
-         
-         .label, 
-         .value {
-            overflow-x: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-         }
-      }
-   }
+            .value {
+                width: 65%;
+                max-height: 200px;
+                overflow-y: auto;
+            }
+
+            .label,
+            .value {
+                overflow-x: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+    }
 }

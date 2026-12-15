@@ -1,12 +1,12 @@
 .sidebar-hidden .left-content {
-   display: none !important;
+    display: none !important;
 }
 
 .map-container {
-   display: flex;   
+    display: flex;
 
-   .map {
-      width: 100%;
-      height: calc(100vh - 32px);
-   }
+    .map {
+        width: 100%;
+        height: calc(100vh - 32px);
+    }
 }

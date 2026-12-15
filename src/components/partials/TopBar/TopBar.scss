@@ -1,78 +1,81 @@
 .top-bar {
-   align-items: center;
-   background-color: #8aaec3;
-   color: #ffffff;
-   display: flex;
-   height: 32px;
-   justify-content: center;
-   line-height: 32px;
-   width: 100%;
-   z-index: 999;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 32px;
+    line-height: 32px;
+    color: #fff;
+    background-color: #8aaec3;
 
-   .top-bar-left {
-      display: flex;
-      justify-content: space-between;
-      padding-left: 15px;
-      width: 400px;
+    .top-bar-left {
+        display: flex;
+        justify-content: space-between;
+        width: 400px;
+        padding-left: 15px;
 
-      .toggle-sidebar {
-         background: url("../../../assets/gfx/icon-menu.svg") no-repeat center center;
-         position: relative;
-         width: 32px;
+        .toggle-sidebar {
+            position: relative;
+            width: 32px;
+            background: url('../../../assets/gfx/icon-menu.svg') no-repeat
+                center center;
 
-         &::before {
-            content: "";
-            background: url("../../../assets/gfx/icon-arrow-white.svg") no-repeat center center;
-            height: 32px;
-            width: 10px;
-            display: block;
-            transform: rotate(-180deg);
-            transition: all 0.25s ease;
-            background-size: 10px;
-            position: absolute;
-            left: -6px;
-         }
+            &::before {
+                position: absolute;
+                left: -6px;
+                display: block;
+                width: 10px;
+                height: 32px;
+                content: '';
+                background: url('../../../assets/gfx/icon-arrow-white.svg')
+                    no-repeat center center;
+                background-size: 10px;
+                transform: rotate(-180deg);
+                transition: all 0.25s ease;
+            }
 
-         &.sidebar-hidden::before {
-            transform: rotate(0);
-         }
-      }
-   }
+            &.sidebar-hidden::before {
+                transform: rotate(0);
+            }
+        }
+    }
 
-   .top-bar-center {
-      display: flex;
-      width: calc(100% - 431px);
-      justify-content: center;
-      white-space: nowrap;
-      overflow: hidden;
+    .top-bar-center {
+        display: flex;
+        justify-content: center;
+        width: calc(100% - 431px);
+        overflow: hidden;
+        white-space: nowrap;
 
-      .file-name {
-         margin-right: 15px;
+        .file-name {
+            margin-right: 15px;
 
-         &::after {
-            content: "\2013";
-            margin-left: 15px;
-         }
+            &::after {
+                margin-left: 15px;
+                content: '\2013';
+            }
 
-         span {
-            margin-left: 10px;
-         }
-      }
-   }
+            span {
+                margin-left: 10px;
+            }
+        }
+    }
 
-   .top-bar-right {
-      padding-right: 15px;
-      width: 31px;
+    .top-bar-right {
+        width: 31px;
+        padding-right: 15px;
 
-      div {
-         background: url("../../../assets/gfx/icon-maximize.svg") no-repeat center center;
-         width: 16px;
-         height: 24px;
-         background-size: 16px;
+        div {
+            width: 16px;
+            height: 24px;
+            background: url('../../../assets/gfx/icon-maximize.svg') no-repeat
+                center center;
+            background-size: 16px;
 
-         &.fullscreen-toggled {
-            background-image: url("../../../assets/gfx/icon-minimize.svg");
-         }
-      }
-   }
+            &.fullscreen-toggled {
+                background-image: url('../../../assets/gfx/icon-minimize.svg');
+            }
+        }
+    }
 }

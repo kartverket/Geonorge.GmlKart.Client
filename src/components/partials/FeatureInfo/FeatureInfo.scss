@@ -1,140 +1,141 @@
 .feature-info {
-   border-top: 0 !important;
-   position: absolute;
-   top: 0;
-   right: 0;
-   width: 500px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 500px;
+    border-top: 0 !important;
 
-   .nav {
-      display: inline-flex;
-      flex-direction: column;
-      position: absolute;
-      left: -40px;
-      top: 31px;
+    .nav {
+        position: absolute;
+        top: 31px;
+        left: -40px;
+        display: inline-flex;
+        flex-direction: column;
 
-      .nav-link {
-         background: #f1f1f1;
-         width: 41px;
-         color: #333333;
-         transition: none !important;
+        .nav-link {
+            width: 41px;
+            color: #333;
+            background: #f1f1f1;
+            transition: none !important;
 
-         &:hover {
-            border-color: #8aaec3;
-         }
-      }
+            &:hover {
+                border-color: #8aaec3;
+            }
+        }
 
-      .nav-link.active {
-         border-right: 0 !important;
-         font-weight: 500;
-      }
+        .nav-link.active {
+            font-weight: 500;
+            border-right: 0 !important;
+        }
 
-      .nav-link,
-      .nav-link.active {
-         border-radius: 0;
-         border: 1px solid #8aaec3;
-      }
-   }
+        .nav-link,
+        .nav-link.active {
+            border: 1px solid #8aaec3;
+            border-radius: 0;
+        }
+    }
 
-   .box-header::after {
-      transform: rotate(-90deg) !important;
-   }
+    .box-header::after {
+        transform: rotate(-90deg) !important;
+    }
 
-   &:not(.box-expanded) {
-      width: 100px !important;
+    &:not(.box-expanded) {
+        width: 100px !important;
 
-      .box-header {
-         border-bottom: 0 !important;
-         justify-content: center;
+        .box-header {
+            justify-content: center;
+            border-bottom: 0 !important;
 
-         &::after {
-            transform: rotate(90deg) !important;
-         }      
-      }
+            &::after {
+                transform: rotate(90deg) !important;
+            }
+        }
 
-      .box-content {
-         display: none !important;
-      }
-   }
+        .box-content {
+            display: none !important;
+        }
+    }
 
-   .feature {
-      margin-bottom: 30px;
+    .feature {
+        margin-bottom: 30px;
 
-      .box-row {
-         margin-bottom: 3px !important;
+        .box-row {
+            margin-bottom: 3px !important;
 
-         .value {
-            max-height: unset !important;
-            overflow-y: unset !important;
-         }
-      }
+            .value {
+                max-height: unset !important;
+                overflow-y: unset !important;
+            }
+        }
 
-      .divider {
-         border-bottom: 1px dashed #d5d5d5;
-         margin: 10px 0 6px 0;
-      }
+        .divider {
+            margin: 10px 0 6px;
+            border-bottom: 1px dashed #d5d5d5;
+        }
 
-      &:last-child {
-         margin-bottom: 0;
-      }
-   }
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
 
-   .feature-header {
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
+    .feature-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
 
-      img,
-      .no-legend {
-         width: 33px;
-         height: 33px;
-         margin-right: 10px;
-      }
+        img,
+        .no-legend {
+            width: 33px;
+            height: 33px;
+            margin-right: 10px;
+        }
 
-      .name {
-         font-size: 13px;
-         font-weight: 500;
-         margin-right: 5px;
-      }
+        .name {
+            margin-right: 5px;
+            font-size: 13px;
+            font-weight: 500;
+        }
 
-      .zoom {
-         background: url("../../../assets/gfx/icon-zoom.svg") no-repeat center center;
-         width: 33px;
-         height: 33px;
-         border: 0;
-         padding: 0;
-      }
-   }
+        .zoom {
+            width: 33px;
+            height: 33px;
+            padding: 0;
+            background: url('../../../assets/gfx/icon-zoom.svg') no-repeat
+                center center;
+            border: 0;
+        }
+    }
 
-   .feature-content {
-      max-height: 400px;
-      overflow-y: auto;
-   }
+    .feature-content {
+        max-height: 400px;
+        overflow-y: auto;
+    }
 
-   .error-messages {
-      margin-top: 10px;
+    .error-messages {
+        margin-top: 10px;
 
-      h5 {
-         font-weight: 500;
-         margin-bottom: 5px;
-         font-size: 13px;
-         color: #db3636;
-      }
+        h5 {
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #db3636;
+        }
 
-      ol {
-         padding: 0 12px;
-         margin-bottom: 0;
-         max-height: 150px;
-         overflow-y: auto;
-      }
+        ol {
+            max-height: 150px;
+            padding: 0 12px;
+            margin-bottom: 0;
+            overflow-y: auto;
+        }
 
-      span[role=button] {
-         color: #db3636;
-         text-decoration: underline;
-         margin-left: 10px;
+        span[role='button'] {
+            margin-left: 10px;
+            color: #db3636;
+            text-decoration: underline;
 
-         &:hover {
-            text-decoration: none;
-         }
-      }
-   }
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
 }

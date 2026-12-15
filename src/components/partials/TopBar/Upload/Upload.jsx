@@ -1,6 +1,6 @@
 import React from 'react';
-import { useApi } from '@/hooks';
 import { useModals } from '@/context/ModalsContext';
+import { useApi } from '@/hooks';
 import { getFileSize, isValidFileType } from '@/utils/map/helpers';
 import './Upload.scss';
 
@@ -8,55 +8,69 @@ const API_URL = import.meta.env.VITE_PUBLIC_API_URL;
 const MAX_FILE_SIZE = import.meta.env.VITE_PUBLIC_MAX_FILE_SIZE;
 
 function Upload({ onResponse }) {
-   const sendAsync = useApi();
-   const { openModal } = useModals();
+    const sendAsync = useApi();
+    const { openModal } = useModals();
 
-   async function handleFileChange(event) {
-      const file = event.target.files[0];
+    async function handleFileChange(event) {
+        const file = event.target.files[0];
+        if (!file) {
+            return;
+        }
 
-      if (!file) {
-         return;
-      }
+        if (file.size > MAX_FILE_SIZE) {
+            openModal('INVALID_FILE', {
+                message: `Filen '${file.name}' er for stor (${getFileSize(file.size)}). Maks. tillatte filstørrelse er ${getFileSize(MAX_FILE_SIZE)}.`,
+            });
 
-      if (file.size > MAX_FILE_SIZE) {
-         openModal('INVALID_FILE', { 
-            message: `Filen '${file.name}' er for stor (${getFileSize(file.size)}). Maks. tillatte filstørrelse er ${getFileSize(MAX_FILE_SIZE)}.`
-         });
+            return;
+        }
 
-         return;
-      }
+        if (!(await isValidFileType(file))) {
+            openModal('INVALID_FILE', {
+                message: `Filen '${file.name}' er ikke en gyldig GML-fil.`,
+            });
 
-      if (!await isValidFileType(file)) {
-         openModal('INVALID_FILE', { 
-            message: `Filen '${file.name}' er ikke en gyldig GML-fil.`
-         });
+            return;
+        }
 
-         return;
-      }
+        const formData = new FormData();
+        formData.append('gmlFile', file);
+        event.target.value = '';
 
-      const formData = new FormData();
-      formData.append('gmlFile', file);
-      event.target.value = '';
+        const response = await sendAsync(API_URL, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+        if (response) {
+            if (!response.validationResult.xsdValidated) {
+                openModal('XSD_VALIDATION', {
+                    fileName: response.fileName,
+                    messages: response.validationResult.xsdValidationMessages,
+                });
+            } else if (!response.validationResult.epsgValidated) {
+                openModal('EPSG_VALIDATION', {
+                    fileName: response.fileName,
+                    messages: response.validationResult.epsgValidationMessages,
+                });
+            } else {
+                onResponse(response);
+            }
+        }
+    }
 
-      const response = await sendAsync(API_URL, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
-
-      if (response) {
-         if (!response.validationResult.xsdValidated) {
-            openModal('XSD_VALIDATION', { fileName: response.fileName, messages: response.validationResult.xsdValidationMessages });
-         } else if (!response.validationResult.epsgValidated) {
-            openModal('EPSG_VALIDATION', { fileName: response.fileName, messages: response.validationResult.epsgValidationMessages });
-         } else {
-            onResponse(response);
-         }
-      }
-   }
-
-   return (
-      <label className="upload" htmlFor="upload">
-         <input id="upload" type="file" accept=".gml" onChange={handleFileChange} />
-         <span>Åpne fil...</span>
-      </label>
-   );
+    return (
+        <label
+            className="upload"
+            htmlFor="upload"
+        >
+            <input
+                id="upload"
+                type="file"
+                accept=".gml"
+                onChange={handleFileChange}
+            />
+            <span>Åpne fil...</span>
+        </label>
+    );
 }
 
 export default Upload;
