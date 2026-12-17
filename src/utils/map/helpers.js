@@ -42,8 +42,15 @@ export function zoomTo(map, features) {
     zoom(map, featureExtent);
 }
 
+export function readWktGeometry(wkt, map) {
+    return new WKT().readGeometry(wkt, {
+        dataProjection: map.get('dataProjection'),
+        featureProjection: map.getView().getProjection(),
+    });
+}
+
 export function zoomToGeometry(map, wkt) {
-    const geometry = new WKT().readGeometry(wkt);
+    const geometry = readWktGeometry(wkt, map);
     const extent = geometry.getExtent();
     zoom(map, extent);
 }

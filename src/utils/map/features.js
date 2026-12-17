@@ -1,4 +1,3 @@
-import WKT from 'ol/format/WKT';
 import { GeometryCollection } from 'ol/geom';
 import { Stroke, Style, Fill, Circle } from 'ol/style';
 import { GeometryType } from './constants';
@@ -8,6 +7,7 @@ import {
     getLayer,
     getLengthFormatted,
     groupBy,
+    readWktGeometry,
 } from './helpers';
 
 const HIGHLIGHT_COLOR = 'rgb(0 109 173 / 50%)';
@@ -72,8 +72,7 @@ export function highlightSelectedFeatures(map, features) {
                 .map((message) => message.zoomTo);
 
             if (wkts.length) {
-                const format = new WKT();
-                const geometries = wkts.map((wkt) => format.readGeometry(wkt));
+                const geometries = wkts.map((wkt) => readWktGeometry(wkt, map));
                 const geoCollection = new GeometryCollection(geometries);
                 cloned.set('_zoomTo', geoCollection);
             }

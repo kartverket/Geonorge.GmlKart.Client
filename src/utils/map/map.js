@@ -19,7 +19,10 @@ import { baseMapEpsgCodes } from '@/config/epsg.config';
 let wmtsOptions = null;
 
 async function createFeaturesLayer(mapDocument) {
-    const features = new GeoJSON().readFeatures(mapDocument.geoJson);
+    const features = new GeoJSON().readFeatures(mapDocument.geoJson, {
+        dataProjection: mapDocument.epsg.code2d,
+        featureProjection: 'EPSG:3857',
+    });
 
     const featuresLayer = new VectorLayer({
         source: new VectorSource({ features }),
@@ -42,8 +45,8 @@ function createSelectedFeaturesLayer() {
     return selectedFeaturesLayer;
 }
 
-async function createTileLayer(epsgCode) {
-    const tileLayer = await createTileLayerWMTS(epsgCode);
+async function createTileLayer() {
+    const tileLayer = await createTileLayerWMTS();
     if (tileLayer === null) {
         return null;
     }
@@ -53,7 +56,7 @@ async function createTileLayer(epsgCode) {
     return tileLayer;
 }
 
-async function getWMTSOptions(epsgCode) {
+async function getWMTSOptions() {
     if (wmtsOptions !== null) {
         return wmtsOptions;
     }
@@ -68,15 +71,15 @@ async function getWMTSOptions(epsgCode) {
     const capabilities = new WMTSCapabilities().read(response.data);
     wmtsOptions = optionsFromCapabilities(capabilities, {
         layer: baseMap.layer,
-        matrixSet: epsgCode,
+        matrixSet: 'EPSG:3857',
     });
 
     return wmtsOptions;
 }
 
 // eslint-disable-next-line
-async function createTileLayerWMTS(epsgCode) {
-    const options = await getWMTSOptions(epsgCode);
+async function createTileLayerWMTS() {
+    const options = await getWMTSOptions();
     if (options === null) {
         return null;
     }
@@ -102,9 +105,13 @@ export async function createMap(mapDocument) {
 
     const epsgCode = mapDocument.epsg.code2d;
 
+    // Objektene vises i EPSG:3857, men posisjoner i valideringsmeldinger (WKT)
+    // er i filens koordinatsystem og må transformeres
+    map.set('dataProjection', epsgCode);
+
     if (baseMapEpsgCodes.includes(epsgCode)) {
         // Kartet vises uten basiskart hvis WMTS-tjenesten ikke svarer
-        const tileLayer = await createTileLayer(epsgCode);
+        const tileLayer = await createTileLayer();
         if (tileLayer !== null) {
             map.addLayer(tileLayer);
         }
@@ -116,7 +123,7 @@ export async function createMap(mapDocument) {
     map.setView(
         new View({
             padding: [25, 25, 25, 25],
-            projection: epsgCode,
+            projection: 'EPSG:3857',
         }),
     );
 
