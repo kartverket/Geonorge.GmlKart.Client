@@ -44,7 +44,12 @@ function createSelectedFeaturesLayer() {
 
 async function createTileLayer(epsgCode) {
     const tileLayer = await createTileLayerWMTS(epsgCode);
+    if (tileLayer === null) {
+        return null;
+    }
+
     tileLayer.set('id', 'baseMap');
+
     return tileLayer;
 }
 
@@ -98,7 +103,11 @@ export async function createMap(mapDocument) {
     const epsgCode = mapDocument.epsg.code2d;
 
     if (baseMapEpsgCodes.includes(epsgCode)) {
-        map.addLayer(await createTileLayer(epsgCode));
+        // Kartet vises uten basiskart hvis WMTS-tjenesten ikke svarer
+        const tileLayer = await createTileLayer(epsgCode);
+        if (tileLayer !== null) {
+            map.addLayer(tileLayer);
+        }
     }
 
     map.addLayer(await createFeaturesLayer(mapDocument));
