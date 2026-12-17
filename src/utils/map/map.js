@@ -10,7 +10,6 @@ import {
 import { Vector as VectorLayer } from 'ol/layer';
 import TileLayer from 'ol/layer/Tile';
 import Map from 'ol/Map';
-import TileWMS from 'ol/source/TileWMS';
 import VectorSource from 'ol/source/Vector';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import { addValidationResultToFeatures } from './features';
@@ -44,28 +43,9 @@ function createSelectedFeaturesLayer() {
 }
 
 async function createTileLayer(epsgCode) {
-    let tileLayer = await createTileLayerWMTS(epsgCode);
-    if (tileLayer === null) {
-        tileLayer = createTileLayerWMS();
-    }
-
-    //const tileLayer = createTileLayerWMS();
+    const tileLayer = await createTileLayerWMTS(epsgCode);
     tileLayer.set('id', 'baseMap');
-
     return tileLayer;
-}
-
-function createTileLayerWMS() {
-    return new TileLayer({
-        source: new TileWMS({
-            url: baseMap.wmsUrl,
-            params: {
-                LAYERS: baseMap.layer,
-                VERSION: '1.1.1',
-            },
-        }),
-        maxZoom: baseMap.maxZoom,
-    });
 }
 
 async function getWMTSOptions(epsgCode) {

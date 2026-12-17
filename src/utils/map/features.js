@@ -74,8 +74,7 @@ export function highlightSelectedFeatures(map, features) {
             if (wkts.length) {
                 const format = new WKT();
                 const geometries = wkts.map((wkt) => format.readGeometry(wkt));
-                const geoCollection = new GeometryCollection();
-                geoCollection.setGeometries(geometries);
+                const geoCollection = new GeometryCollection(geometries);
                 cloned.set('_zoomTo', geoCollection);
             }
         }
