@@ -32,10 +32,7 @@
             },
             {
                 "groupName": "icons",
-                "elementNamePattern": [
-                    "**/*.svg*",
-                    "**/*.png*"
-                ]
+                "elementNamePattern": ["**/*.svg*", "**/*.png*"]
             },
             {
                 "groupName": "styles",

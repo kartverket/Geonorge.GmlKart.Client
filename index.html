@@ -1,39 +1,57 @@
 <!doctype html>
 <html lang="no">
+    <head>
+        <meta charset="utf-8" />
+        <link
+            rel="icon"
+            href="/favicon.ico"
+        />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta
+            name="description"
+            content="GML-kart | Geonorge"
+        />
+        <title>GML-kart | Geonorge</title>
 
-<head>
-   <meta charset="utf-8" />
-   <link rel="icon" href="/favicon.ico" />
-   <meta name="viewport" content="width=device-width, initial-scale=1" />
-   <meta name="description" content="GML-kart | Geonorge" />
-   <title>GML-kart | Geonorge</title>
+        <script>
+            var environment = '%VITE_PUBLIC_ENVIRONMENT%';
+            // If VITE_PUBLIC_ENVIRONMENT is not set, Vite leaves the placeholder unreplaced – treat that as local/dev
+            var isUnset = environment.charAt(0) === '%';
+            var isProduction =
+                !isUnset && environment !== 'dev' && environment !== 'test';
+            console.log(
+                'VITE_PUBLIC_ENVIRONMENT: ' +
+                    (isUnset ? '(not set)' : environment),
+            );
 
-   <script>
-      var environment = '%VITE_PUBLIC_ENVIRONMENT%';
-      // If VITE_PUBLIC_ENVIRONMENT is not set, Vite leaves the placeholder unreplaced – treat that as local/dev
-      var isUnset = environment.charAt(0) === '%';
-      var isProduction = !isUnset && environment !== 'dev' && environment !== 'test';
-      console.log("VITE_PUBLIC_ENVIRONMENT: " + (isUnset ? '(not set)' : environment));
-      
-      if (isProduction) {
+            if (isProduction) {
+                /* Google Tag Manager */
+                (function (w, d, s, l, i) {
+                    w[l] = w[l] || [];
+                    w[l].push({
+                        'gtm.start': new Date().getTime(),
+                        event: 'gtm.js',
+                    });
+                    var f = d.getElementsByTagName(s)[0],
+                        j = d.createElement(s),
+                        dl = l != 'dataLayer' ? '&l=' + l : '';
+                    j.async = true;
+                    j.src = '//www.googletagmanager.com/gtm.js?id=' + i + dl;
+                    f.parentNode.insertBefore(j, f);
+                })(window, document, 'script', 'dataLayer', 'GTM-MR2X5P');
+            }
+        </script>
+    </head>
 
-         /* Google Tag Manager */
-         (function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-               'gtm.start':
-                  new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-               j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                  '//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-         })(window, document, 'script', 'dataLayer', 'GTM-MR2X5P');
-      }
-   </script>
-</head>
-
-<body>
-   <noscript>You need to enable JavaScript to run this app.</noscript>
-   <div id="root"></div>
-   <script type="module" src="/src/index.jsx"></script>
-</body>
-
+    <body>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+        <script
+            type="module"
+            src="/src/index.jsx"
+        ></script>
+    </body>
 </html>
