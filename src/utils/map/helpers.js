@@ -2,11 +2,8 @@ import { filesize } from 'filesize';
 import { extend, getCenter } from 'ol/extent';
 import WKT from 'ol/format/WKT';
 import { getArea, getLength } from 'ol/sphere';
-import Url from 'url-parse';
 
 const MAX_ZOOM = import.meta.env.VITE_PUBLIC_MAX_ZOOM;
-const PROXY_HOSTS = import.meta.env.VITE_PUBLIC_PROXY_HOSTS.split(',');
-const PROXY_URL = import.meta.env.VITE_PUBLIC_PROXY_URL;
 const GML_REGEX =
     /<\?xml.*?<\w+:FeatureCollection.*?xmlns:\w+="http:\/\/www\.opengis\.net\/gml\/3\.2"/s;
 
@@ -134,17 +131,6 @@ export function getLengthFormatted(line) {
     }
 
     return `${Math.round(length * 100) / 100} m`.replace('.', ',');
-}
-
-export function generateProxyUrl(urlString) {
-    const url = new Url(urlString);
-    if (PROXY_HOSTS.includes(url.host)) {
-        const proxyUrl = new Url(PROXY_URL);
-        proxyUrl.set('query', `url=${urlString}`);
-        return proxyUrl.toString();
-    }
-
-    return urlString;
 }
 
 export const getFileSize = (size) =>
